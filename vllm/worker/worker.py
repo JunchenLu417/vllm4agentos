@@ -20,6 +20,10 @@ from vllm.sequence import SamplerOutput, SequenceGroupMetadata
 from vllm.worker.cache_engine import CacheEngine
 from vllm.worker.model_runner import ModelRunner
 
+from vllm.logger import init_logger
+
+logger = init_logger(__name__)
+
 
 class Worker:
     """A worker class that executes (a partition of) the model on a GPU.
@@ -153,6 +157,8 @@ class Worker:
             self.model_runner.remove_all_loras()
         gc.collect()
         torch.cuda.empty_cache()
+
+        logger.info(f"dummy traffic profiling, num_gpu_blocks:{num_gpu_blocks}, num_cpu_blocks:{num_cpu_blocks}")
         return num_gpu_blocks, num_cpu_blocks
 
     def init_cache_engine(self, cache_config: CacheConfig) -> None:

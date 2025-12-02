@@ -127,6 +127,10 @@ class Scheduler:
         # Instantiate the scheduling policy.
         self.policy = PolicyFactory.get_policy(policy_name="fcfs")
 
+        logger.info(
+            f"class Scheduler __init__: block manager version "
+            f"{'v2' if self.scheduler_config.use_v2_block_manager else 'v1'}"
+        )
         BlockSpaceManagerImpl = BlockSpaceManager.get_block_space_manager_class(
             version="v2" if self.scheduler_config.
             use_v2_block_manager else "v1")
